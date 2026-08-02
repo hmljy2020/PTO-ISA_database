@@ -5,7 +5,7 @@
 ```text
 docs/database/
 ├── README.md
-├── benchmark/                 # 核心 Python 源码
+├── benchmark/                 # 核心 Python 源码和每 API 独立 recipe
 ├── commands/                  # CLI 入口
 ├── contracts/                 # 公开 JSON Schema
 ├── catalogs/                  # PTO API Catalog
@@ -32,6 +32,7 @@ contract + catalog -> cases -> plan -> codegen -> pipeline
                    cases + plan + codegen -> report -> pipeline
 catalog + contract + cases + plan -> database
 catalog + cases + plan -> migration
+contract + catalog + explicit recipe -> recipe_codegen
 ```
 
 - `contract.py`：Case/Result 外部格式校验与稳定内容摘要。
@@ -44,6 +45,8 @@ catalog + cases + plan -> migration
 - `pipeline.py`：解析、规划、生成和报告的流程编排。
 - `database.py`：Catalog、Case 和 Result 的 SQL 映射。
 - `migration.py`：外部参考 YAML 到 Case v2 的迁移。
+- `recipe_codegen.py`：筛选具有专属 recipe 的 Case v2 并生成独立源码。
+- `recipes/<API>/`：该 API 自己的 `rule.py` 和 `kernel.cpp.in`，不使用指令族兜底。
 
 `NormalizedCase` 只保存稳定语义身份，不保存 C++ 表达式、测量配置、Tile/GM 地址或 workspace。
 `plan.make_batches()` 创建独立的 `PlannedCase`，不会回写解析结果。命令脚本只解析参数并调用公开流程；
@@ -59,7 +62,42 @@ GlobalTensor 与确定性输入。初始化支持 constant、带 seed/range 的 
 参数、运行时语义值、alias 和初始化策略计算，不包含 case 顺序、名称、C++ 临时变量、内存地址或测量
 策略。重复语义 case 会在生成前报错。
 
-## 生成 benchmark 源码
+## 每 API 独立 recipe
+
+新入口只接受 Case v2，并通过显式静态注册表查找每个 API 的专属规则：
+
+```bash
+python3 docs/database/commands/generate_recipes.py \
+  --catalog docs/database/catalogs/a2a3_api_catalog.json \
+  --cases docs/database/cases \
+  --output docs/database/.work/recipe_generated
+```
+
+当前实现以下显式 signature：
+
+- TADD overload 0：三输入 vector Tile。
+- TCVT overload 2：`NeedSetCtrl` 模板布尔值、RoundMode 和 SaturationMode。
+- TGATHER overload 2：显式 Tile 类型以及 MaskPattern/GatherAxis 模板参数顺序。
+- TMATMUL overload 0：Left/Right/Acc cube Tile。
+- TSTORE overload 4：GlobalTensor、Acc Tile，以及 C++ 调用所需的类型和枚举模板参数顺序。
+
+三条复杂接口的可读 Case 放在 `tests/fixtures/recipe_cases/`，可以单独检查它们的筛选和源码：
+
+```bash
+python3 docs/database/commands/generate_recipes.py \
+  --cases docs/database/tests/fixtures/recipe_cases \
+  --output docs/database/.work/complex_recipe_generated
+```
+
+没有 recipe 的 Case 记录为 `missing_recipe`；API 已有 recipe 但 signature 尚未实现时记录为
+`unsupported_signature`。两者都是正常筛选结果，不阻止其他 Case 生成，也不会回退旧通用生成器。非法
+Case、未知 API/overload 或专属规则校验失败会终止本次生成，且不会写入部分新结果。
+
+输出 `selection.json` 和 `sources/kernel_<api>_<index>.cpp`。其中 `supported` 只表示专属规则成功校验并
+渲染源码，不代表源码已经编译或在 NPU 执行。每个已支持 API 直接维护自己的参数、dtype、shape、容量和
+overload 规则；不创建没有实现的空 API 目录。
+
+## 旧通用 benchmark 生成器
 
 ```bash
 python3 docs/database/commands/generate_benchmark.py \

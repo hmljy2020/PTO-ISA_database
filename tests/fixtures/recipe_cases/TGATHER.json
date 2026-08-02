@@ -1,0 +1,33 @@
+{
+  "format_version": 2,
+  "namespace": "pto",
+  "api": "TGATHER",
+  "cases": [
+    {
+      "name": "f32_64x64_row_p0101",
+      "overload_index": 2,
+      "template_arguments": {
+        "maskPattern": "P0101",
+        "gatherType": "GATHER_ROW"
+      },
+      "args": {
+        "dst": {
+          "tile": {
+            "memory": "vec",
+            "dtype": "float",
+            "shape": [64, 64],
+            "valid_shape": [64, 64]
+          }
+        },
+        "src": {
+          "tile": {
+            "memory": "vec",
+            "dtype": "float",
+            "shape": [69, 96],
+            "valid_shape": [64, 64]
+          }
+        }
+      }
+    }
+  ]
+}

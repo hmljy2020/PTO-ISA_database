@@ -1,0 +1,53 @@
+/**
+Copyright (c) 2025 Huawei Technologies Co., Ltd.
+This program is free software, you can redistribute it and/or modify it under the terms and conditions of
+CANN Open Software License Agreement Version 2.0 (the "License").
+Please refer to the License for details. You may not use this file except in compliance with the License.
+THIS SOFTWARE IS PROVIDED ON AN "AS IS" BASIS, WITHOUT WARRANTIES OF ANY KIND, EITHER EXPRESS OR IMPLIED,
+INCLUDING BUT NOT LIMITED TO NON-INFRINGEMENT, MERCHANTABILITY, OR FITNESS FOR A PARTICULAR PURPOSE.
+See LICENSE in the root of the software repository for the full text of the License.
+*/
+
+#include <cstdint>
+
+#include <pto/pto-inst.hpp>
+
+using namespace pto;
+
+inline AICORE uint64_t ReadSysCnt()
+{
+    uint64_t value;
+    asm volatile("MOV %0, SYS_CNT\n" : "+l"(value));
+    return value;
+}
+
+extern "C" __global__ AICORE void BenchmarkTMATMUL${case_index}(__gm__ uint64_t* ticks)
+{
+    using CMatrix = TileAcc<float, ${c_rows}, ${c_cols}, ${c_rows}, ${c_cols}>;
+    using AMatrix = TileLeft<half, ${a_rows}, ${a_cols}, ${a_rows}, ${a_cols}>;
+    using BMatrix = TileRight<half, ${b_rows}, ${b_cols}, ${b_rows}, ${b_cols}>;
+    CMatrix cMatrix;
+    AMatrix aMatrix;
+    BMatrix bMatrix;
+    TASSIGN<0>(cMatrix);
+    TASSIGN<0>(aMatrix);
+    TASSIGN<0>(bMatrix);
+
+    for (int iteration = 0; iteration < 5; ++iteration) {
+        TMATMUL(cMatrix, aMatrix, bMatrix);
+        pipe_barrier(PIPE_ALL);
+    }
+    for (int sample = 0; sample < 20; ++sample) {
+        pipe_barrier(PIPE_ALL);
+        const uint64_t begin = ReadSysCnt();
+        TMATMUL(cMatrix, aMatrix, bMatrix);
+        pipe_barrier(PIPE_ALL);
+        const uint64_t end = ReadSysCnt();
+        ticks[sample] = end - begin;
+    }
+}
+
+void LaunchBenchmarkTMATMUL${case_index}(uint64_t* ticks, void* stream)
+{
+    BenchmarkTMATMUL${case_index}<<<1, nullptr, stream>>>(ticks);
+}

@@ -5,7 +5,7 @@
 
 ## 目录导航
 
-- `benchmark/`：按解析、规划、生成、报告和存储阶段拆分的核心 Python 源码。
+- `benchmark/`：核心 Python 源码；`recipes/` 中每个已支持 PTO API 有独立规则和 C++ 模板。
 - `commands/`：生成、迁移和数据库导入命令行入口。
 - `contracts/`：Case 与 Result 的公开 JSON Schema。
 - `catalogs/`：PTO API Catalog；这是 API 元数据，不是输入格式 Schema。
@@ -23,9 +23,12 @@
 ## 快速开始
 
 ```bash
+python3 docs/database/commands/generate_recipes.py
 python3 docs/database/commands/generate_benchmark.py
 python3 -m unittest discover -s docs/database/tests -v
 bash docs/database/tests/smoke_test.sh
 ```
 
-生成结果默认写入 `docs/database/.work/generated/`。
+专属 recipe 的筛选报告和源码默认写入 `docs/database/.work/recipe_generated/`。旧通用生成器仍保留用于
+回归对照，其结果写入 `docs/database/.work/generated/`；新入口不会回退到旧生成器。当前专属 recipe
+覆盖 TADD、TCVT、TGATHER、TMATMUL 和 TSTORE 的已列明 signature。

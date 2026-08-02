@@ -1,0 +1,1 @@
+"""Explicit TSTORE benchmark recipe."""

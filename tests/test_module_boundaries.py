@@ -44,7 +44,7 @@ class ModuleBoundaryTest(unittest.TestCase):
             "tests",
             "third_party",
         }
-        actual_directories = {path.name for path in DATABASE_DIR.iterdir() if path.is_dir()}
+        actual_directories = {path.name for path in DATABASE_DIR.iterdir() if path.is_dir() and path.name != ".git"}
 
         self.assertEqual(actual_directories, expected_directories)
         self.assertEqual(
@@ -55,7 +55,12 @@ class ModuleBoundaryTest(unittest.TestCase):
         self.assertFalse((DATABASE_DIR / "generate_benchmark.py").exists())
 
     def test_command_entrypoints_do_not_depend_on_current_directory(self) -> None:
-        commands = ["generate_benchmark.py", "import_database.py", "migrate_reference_cases.py"]
+        commands = [
+            "generate_benchmark.py",
+            "generate_recipes.py",
+            "import_database.py",
+            "migrate_reference_cases.py",
+        ]
         with tempfile.TemporaryDirectory() as directory:
             for command in commands:
                 result = subprocess.run(

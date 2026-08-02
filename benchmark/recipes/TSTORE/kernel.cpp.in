@@ -1,0 +1,52 @@
+/**
+Copyright (c) 2025 Huawei Technologies Co., Ltd.
+This program is free software, you can redistribute it and/or modify it under the terms and conditions of
+CANN Open Software License Agreement Version 2.0 (the "License").
+Please refer to the License for details. You may not use this file except in compliance with the License.
+THIS SOFTWARE IS PROVIDED ON AN "AS IS" BASIS, WITHOUT WARRANTIES OF ANY KIND, EITHER EXPRESS OR IMPLIED,
+INCLUDING BUT NOT LIMITED TO NON-INFRINGEMENT, MERCHANTABILITY, OR FITNESS FOR A PARTICULAR PURPOSE.
+See LICENSE in the root of the software repository for the full text of the License.
+*/
+
+#include <cstdint>
+
+#include <pto/pto-inst.hpp>
+
+using namespace pto;
+
+inline AICORE uint64_t ReadSysCnt()
+{
+    uint64_t value;
+    asm volatile("MOV %0, SYS_CNT\n" : "+l"(value));
+    return value;
+}
+
+extern "C" __global__ AICORE void BenchmarkTSTORE${case_index}(
+    __gm__ float* workspace, __gm__ uint64_t* ticks)
+{
+    using DstShape = Shape<1, 1, 1, ${rows}, ${cols}>;
+    using DstStride = Stride<${shape_stride}, ${shape_stride}, ${shape_stride}, ${cols}, 1>;
+    using DstGlobal = GlobalTensor<float, DstShape, DstStride>;
+    using SrcTile = TileAcc<float, ${rows}, ${cols}, ${rows}, ${cols}>;
+    DstGlobal dst(workspace);
+    SrcTile src;
+    TASSIGN<0>(src);
+
+    for (int iteration = 0; iteration < 5; ++iteration) {
+        TSTORE<SrcTile, DstGlobal, ${atomic_type}, ${relu_mode}>(dst, src);
+        pipe_barrier(PIPE_ALL);
+    }
+    for (int sample = 0; sample < 20; ++sample) {
+        pipe_barrier(PIPE_ALL);
+        const uint64_t begin = ReadSysCnt();
+        TSTORE<SrcTile, DstGlobal, ${atomic_type}, ${relu_mode}>(dst, src);
+        pipe_barrier(PIPE_ALL);
+        const uint64_t end = ReadSysCnt();
+        ticks[sample] = end - begin;
+    }
+}
+
+void LaunchBenchmarkTSTORE${case_index}(float* workspace, uint64_t* ticks, void* stream)
+{
+    BenchmarkTSTORE${case_index}<<<1, nullptr, stream>>>(workspace, ticks);
+}

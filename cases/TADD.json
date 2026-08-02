@@ -1,37 +1,35 @@
 {
+  "format_version": 2,
   "namespace": "pto",
   "api": "TADD",
   "cases": [
     {
+      "name": "f32_64x64",
       "overload_index": 0,
-      "input_values": {
-        "template_parameters": {},
-        "parameters": {
-          "dst": {
-            "tile_type": "Vec",
+      "args": {
+        "dst": {
+          "tile": {
+            "memory": "vec",
             "dtype": "float",
-            "rows": 64,
-            "cols": 64,
-            "valid_rows": 64,
-            "valid_cols": 64
-          },
-          "src0": {
-            "tile_type": "Vec",
+            "shape": [64, 64],
+            "valid_shape": [64, 64]
+          }
+        },
+        "src0": {
+          "tile": {
+            "memory": "vec",
             "dtype": "float",
-            "rows": 64,
-            "cols": 64,
-            "valid_rows": 64,
-            "valid_cols": 64
-          },
-          "src1": {
-            "tile_type": "Vec",
+            "shape": [64, 64],
+            "valid_shape": [64, 64]
+          }
+        },
+        "src1": {
+          "tile": {
+            "memory": "vec",
             "dtype": "float",
-            "rows": 64,
-            "cols": 64,
-            "valid_rows": 64,
-            "valid_cols": 64
-          },
-          "events": []
+            "shape": [64, 64],
+            "valid_shape": [64, 64]
+          }
         }
       }
     }

@@ -1,0 +1,1 @@
+"""Explicit TGATHER benchmark recipe."""

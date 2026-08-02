@@ -226,7 +226,7 @@ class GeneratorTest(unittest.TestCase):
 
     def test_fixed_alias_field_cannot_be_overridden(self) -> None:
         matmul = json.loads((DATABASE_DIR / "cases" / "TMATMUL.json").read_text(encoding="utf-8"))
-        matmul["cases"][0]["input_values"]["parameters"]["aMatrix"]["tile_type"] = "Vec"
+        matmul["cases"][0]["args"]["aMatrix"]["tile"]["memory"] = "vec"
         self.write_case("bad.json", matmul)
 
         self.assert_generation_error("must equal fixed value TileType::Left")

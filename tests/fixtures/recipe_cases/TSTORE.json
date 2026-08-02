@@ -1,0 +1,33 @@
+{
+  "format_version": 2,
+  "namespace": "pto",
+  "api": "TSTORE",
+  "cases": [
+    {
+      "name": "acc_f32_128x128_relu_to_nd",
+      "overload_index": 4,
+      "template_arguments": {
+        "atomicType": "AtomicNone",
+        "reluPreMode": "NormalRelu"
+      },
+      "args": {
+        "dst": {
+          "global": {
+            "dtype": "float",
+            "shape": [1, 1, 1, 128, 128],
+            "stride": [16384, 16384, 16384, 128, 1],
+            "layout": "ND"
+          }
+        },
+        "src": {
+          "tile": {
+            "memory": "acc",
+            "dtype": "float",
+            "shape": [128, 128],
+            "valid_shape": [128, 128]
+          }
+        }
+      }
+    }
+  ]
+}
