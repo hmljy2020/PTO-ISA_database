@@ -1,0 +1,248 @@
+- case_name: case1
+  kernel_arch: dav-c220-vec
+  tile_groups:
+    - group_name: Y
+      Loc: TileType::Vec
+      Element: float
+      Rows: 32
+      Cols: 64
+      BFractal: BLayout::RowMajor
+      RowValid: 32
+      ColValid: 64
+      variables:
+        - { name: src, address: "0x00000000" }
+        - { name: dst, address: "0x00020000" }
+  op_name: TSUBS
+  op_args: "dst, src, 1.0f"
+
+- case_name: case2
+  kernel_arch: dav-c220-vec
+  tile_groups:
+    - group_name: Y
+      Loc: TileType::Vec
+      Element: half
+      Rows: 63
+      Cols: 64
+      BFractal: BLayout::RowMajor
+      RowValid: 63
+      ColValid: 64
+      variables:
+        - { name: src, address: "0x00000000" }
+        - { name: dst, address: "0x00020000" }
+  op_name: TSUBS
+  op_args: "dst, src, (half)1.0f"
+
+- case_name: case3
+  kernel_arch: dav-c220-vec
+  tile_groups:
+    - group_name: Y
+      Loc: TileType::Vec
+      Element: int32_t
+      Rows: 31
+      Cols: 128
+      BFractal: BLayout::RowMajor
+      RowValid: 31
+      ColValid: 128
+      variables:
+        - { name: src, address: "0x00000000" }
+        - { name: dst, address: "0x00020000" }
+  op_name: TSUBS
+  op_args: "dst, src, 1"
+
+- case_name: case4
+  kernel_arch: dav-c220-vec
+  tile_groups:
+    - group_name: Y
+      Loc: TileType::Vec
+      Element: int16_t
+      Rows: 15
+      Cols: 192
+      BFractal: BLayout::RowMajor
+      RowValid: 15
+      ColValid: 192
+      variables:
+        - { name: src, address: "0x00000000" }
+        - { name: dst, address: "0x00020000" }
+  op_name: TSUBS
+  op_args: "dst, src, 1"
+
+- case_name: case5
+  kernel_arch: dav-c220-vec
+  tile_groups:
+    - group_name: Y
+      Loc: TileType::Vec
+      Element: float
+      Rows: 7
+      Cols: 448
+      BFractal: BLayout::RowMajor
+      RowValid: 7
+      ColValid: 448
+      variables:
+        - { name: src, address: "0x00000000" }
+        - { name: dst, address: "0x00020000" }
+  op_name: TSUBS
+  op_args: "dst, src, 1.0f"
+
+- case_name: case6
+  kernel_arch: dav-c220-vec
+  tile_groups:
+    - group_name: Y
+      Loc: TileType::Vec
+      Element: float
+      Rows: 256
+      Cols: 16
+      BFractal: BLayout::RowMajor
+      RowValid: 256
+      ColValid: 16
+      variables:
+        - { name: src, address: "0x00000000" }
+        - { name: dst, address: "0x00020000" }
+  op_name: TSUBS
+  op_args: "dst, src, 1.0f"
+
+- case_name: case7
+  kernel_arch: dav-c220-vec
+  tile_groups:
+    - group_name: S
+      Loc: TileType::Vec
+      Element: float
+      Rows: 32
+      Cols: 64
+      BFractal: BLayout::RowMajor
+      RowValid: 32
+      ColValid: 64
+      variables:
+        - { name: src, address: "0x00000000" }
+    - group_name: D
+      Loc: TileType::Vec
+      Element: float
+      Rows: 32
+      Cols: 128
+      BFractal: BLayout::RowMajor
+      RowValid: 32
+      ColValid: 64
+      variables:
+        - { name: dst, address: "0x00020000" }
+  op_name: TSUBS
+  op_args: "dst, src, 1.0f"
+
+- case_name: case8
+  kernel_arch: dav-c220-vec
+  tile_groups:
+    - group_name: S
+      Loc: TileType::Vec
+      Element: half
+      Rows: 63
+      Cols: 64
+      BFractal: BLayout::RowMajor
+      RowValid: 63
+      ColValid: 64
+      variables:
+        - { name: src, address: "0x00000000" }
+    - group_name: D
+      Loc: TileType::Vec
+      Element: half
+      Rows: 63
+      Cols: 128
+      BFractal: BLayout::RowMajor
+      RowValid: 63
+      ColValid: 64
+      variables:
+        - { name: dst, address: "0x00020000" }
+  op_name: TSUBS
+  op_args: "dst, src, (half)1.0f"
+
+- case_name: case9
+  kernel_arch: dav-c220-vec
+  tile_groups:
+    - group_name: S
+      Loc: TileType::Vec
+      Element: int32_t
+      Rows: 31
+      Cols: 128
+      BFractal: BLayout::RowMajor
+      RowValid: 31
+      ColValid: 128
+      variables:
+        - { name: src, address: "0x00000000" }
+    - group_name: D
+      Loc: TileType::Vec
+      Element: int32_t
+      Rows: 31
+      Cols: 256
+      BFractal: BLayout::RowMajor
+      RowValid: 31
+      ColValid: 128
+      variables:
+        - { name: dst, address: "0x00020000" }
+  op_name: TSUBS
+  op_args: "dst, src, 1"
+
+- case_name: case10
+  kernel_arch: dav-c220-vec
+  tile_groups:
+    - group_name: Y
+      Loc: TileType::Vec
+      Element: int16_t
+      Rows: 15
+      Cols: 192
+      BFractal: BLayout::RowMajor
+      RowValid: 15
+      ColValid: 192
+      variables:
+        - { name: src, address: "0x00000000" }
+        - { name: dst, address: "0x00020000" }
+  op_name: TSUBS
+  op_args: "dst, src, 1"
+
+- case_name: case11
+  kernel_arch: dav-c220-vec
+  tile_groups:
+    - group_name: S
+      Loc: TileType::Vec
+      Element: float
+      Rows: 7
+      Cols: 448
+      BFractal: BLayout::RowMajor
+      RowValid: 7
+      ColValid: 448
+      variables:
+        - { name: src, address: "0x00000000" }
+    - group_name: D
+      Loc: TileType::Vec
+      Element: float
+      Rows: 7
+      Cols: 512
+      BFractal: BLayout::RowMajor
+      RowValid: 7
+      ColValid: 448
+      variables:
+        - { name: dst, address: "0x00020000" }
+  op_name: TSUBS
+  op_args: "dst, src, 1.0f"
+
+- case_name: case12
+  kernel_arch: dav-c220-vec
+  tile_groups:
+    - group_name: S
+      Loc: TileType::Vec
+      Element: float
+      Rows: 256
+      Cols: 16
+      BFractal: BLayout::RowMajor
+      RowValid: 256
+      ColValid: 16
+      variables:
+        - { name: src, address: "0x00000000" }
+    - group_name: D
+      Loc: TileType::Vec
+      Element: float
+      Rows: 256
+      Cols: 32
+      BFractal: BLayout::RowMajor
+      RowValid: 256
+      ColValid: 16
+      variables:
+        - { name: dst, address: "0x00020000" }
+  op_name: TSUBS
+  op_args: "dst, src, 1.0f"

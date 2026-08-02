@@ -1,0 +1,120 @@
+- case_name: example
+  kernel_arch: 'dav-c220-vec'
+  global_tensors:
+    - name: A  # using GTensorA = GlobalTensor<...>;
+      dtype: float
+      shape_args: "1, 1, 1, 128, 128"  # using GShapeA = Shape<1, 1, 1, 64, 64>;
+      stride_args: "1, 1, 1, 128, 1"  # using GStrideA = Stride<1, 1, 1, 64, 1>;
+      layout: Layout::ND
+      size: 4096
+  tile_groups:
+    - group_name: Y  # using TileY = Tile<...>
+      Loc: TileType::Vec
+      Element: float
+      Rows: 128
+      Cols: 128
+      variables:
+        - { name: dst, address: "0X0" }
+  op_name: TSTORE
+  op_args: "TensorA, dst"
+
+- case_name: example
+  kernel_arch: 'dav-c220-vec'
+  global_tensors:
+    - name: A  # using GTensorA = GlobalTensor<...>;
+      dtype: float
+      shape_args: "1, 1, 1, 64, 128"  # using GShapeA = Shape<1, 1, 1, 64, 64>;
+      stride_args: "1, 1, 1, 128, 1"  # using GStrideA = Stride<1, 1, 1, 64, 1>;
+      layout: Layout::ND
+      size: 4096
+  tile_groups:
+    - group_name: Y  # using TileY = Tile<...>
+      Loc: TileType::Vec
+      Element: float
+      Rows: 64
+      Cols: 128
+      variables:
+        - { name: dst, address: "0X0" }
+  op_name: TSTORE
+  op_args: "TensorA, dst"
+
+- case_name: example
+  kernel_arch: 'dav-c220-vec'
+  global_tensors:
+    - name: A  # using GTensorA = GlobalTensor<...>;
+      dtype: float
+      shape_args: "1, 1, 1, 128, 256"  # using GShapeA = Shape<1, 1, 1, 64, 64>;
+      stride_args: "1, 1, 1, 256, 1"  # using GStrideA = Stride<1, 1, 1, 64, 1>;
+      layout: Layout::ND
+      size: 4096
+  tile_groups:
+    - group_name: Y  # using TileY = Tile<...>
+      Loc: TileType::Vec
+      Element: float
+      Rows: 128
+      Cols: 256
+      variables:
+        - { name: dst, address: "0X0" }
+  op_name: TSTORE
+  op_args: "TensorA, dst"
+
+- case_name: example
+  kernel_arch: 'dav-c220-vec'
+  global_tensors:
+    - name: A  # using GTensorA = GlobalTensor<...>;
+      dtype: int16_t
+      shape_args: "1, 1, 1, 128, 128"  # using GShapeA = Shape<1, 1, 1, 64, 64>;
+      stride_args: "1, 1, 1, 128, 1"  # using GStrideA = Stride<1, 1, 1, 64, 1>;
+      layout: Layout::ND
+      size: 4096
+  tile_groups:
+    - group_name: Y  # using TileY = Tile<...>
+      Loc: TileType::Vec
+      Element: int16_t
+      Rows: 128
+      Cols: 128
+      variables:
+        - { name: dst, address: "0X0" }
+  op_name: TSTORE
+  op_args: "TensorA, dst"
+
+- case_name: example
+  kernel_arch: 'dav-c220-vec'
+  global_tensors:
+    - name: A  # using GTensorA = GlobalTensor<...>;
+      dtype: int16_t
+      shape_args: "1, 1, 1, 64, 128"  # using GShapeA = Shape<1, 1, 1, 64, 64>;
+      stride_args: "1, 1, 1, 128, 1"  # using GStrideA = Stride<1, 1, 1, 64, 1>;
+      layout: Layout::ND
+      size: 4096
+  tile_groups:
+    - group_name: Y  # using TileY = Tile<...>
+      Loc: TileType::Vec
+      Element: int16_t
+      Rows: 64
+      Cols: 128
+      variables:
+        - { name: dst, address: "0X0" }
+  op_name: TSTORE
+  op_args: "TensorA, dst"
+
+- case_name: example
+  kernel_arch: 'dav-c220-vec'
+  global_tensors:
+    - name: A  # using GTensorA = GlobalTensor<...>;
+      dtype: int16_t
+      shape_args: "1, 1, 1, 128, 256"  # using GShapeA = Shape<1, 1, 1, 64, 64>;
+      stride_args: "1, 1, 1, 256, 1"  # using GStrideA = Stride<1, 1, 1, 64, 1>;
+      layout: Layout::ND
+      size: 4096
+  tile_groups:
+    - group_name: Y  # using TileY = Tile<...>
+      Loc: TileType::Vec
+      Element: int16_t
+      Rows: 128
+      Cols: 256
+      variables:
+        - { name: dst, address: "0X0" }
+  op_name: TSTORE
+  op_args: "TensorA, dst"
+

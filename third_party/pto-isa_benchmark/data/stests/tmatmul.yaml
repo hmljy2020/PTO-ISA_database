@@ -1,0 +1,86 @@
+- case_name: example
+  kernel_arch: dav-c220-cube
+  tile_groups:
+    - group_name: A
+      TileType: Left
+      Element: half
+      Rows: 64
+      Cols: 64
+      variables:
+        - { name: a, address: "0X0" }
+    - group_name: B
+      TileType: Right
+      Element: half
+      Rows: 64
+      Cols: 64
+      variables:
+        - { name: b, address: "0X2000" }
+    - group_name: C
+      TileType: Acc
+      Element: float
+      Rows: 64
+      Cols: 64
+      variables:
+        - { name: c, address: "0X0" }
+  op_name: TMATMUL
+  op_args: c, a, b
+
+- case_name: example
+  kernel_arch: dav-c220-cube
+  tile_groups:
+    - group_name: A
+      TileType: Left
+      Element: half
+      Rows: 64
+      Cols: 128
+      variables:
+        - { name: a, address: "0X0" }
+    - group_name: B
+      TileType: Right
+      Element: half
+      Rows: 128
+      Cols: 64
+      variables:
+        - { name: b, address: "0X2000" }
+    - group_name: C
+      TileType: Acc
+      Element: float
+      Rows: 64
+      Cols: 64
+      variables:
+        - { name: c, address: "0X0" }
+  op_name: TMATMUL
+  op_args: c, a, b
+
+- case_name: example
+  kernel_arch: dav-c220-cube
+  tile_groups:
+    - group_name: A
+      TileType: Left
+      Element: int8_t
+      Rows: 64
+      Cols: 64
+      variables:
+        - { name: a, address: "0X0" }
+    - group_name: B
+      TileType: Right
+      Element: int8_t
+      Rows: 64
+      Cols: 64
+      variables:
+        - { name: b, address: "0X2000" }
+    - group_name: C
+      TileType: Acc
+      Element: int32_t
+      Rows: 64
+      Cols: 64
+      variables:
+        - { name: c, address: "0X0" }
+  op_name: TMATMUL
+  op_args: c, a, b
+
+
+
+
+
+

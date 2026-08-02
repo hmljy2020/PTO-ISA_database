@@ -1,0 +1,23 @@
+- case_name: example
+  kernel_arch: 'dav-c220-vec'
+  tile_groups:
+    - group_name: X  # using TileX = Tile<...>
+      Loc: TileType::Mat
+      Element: float
+      Rows: 16
+      Cols: 16
+      BFractal: BLayout::RowMajor
+      RowValid: 16
+      ColValid: 16
+      SFractal: SLayout::ColMajor
+      variables:
+        - { name: src, address: "0X1000" }
+    - group_name: Y
+      TileType: Left
+      Element: float
+      Rows: 16
+      Cols: 16
+      variables:
+        - { name: dst, address: "0X2000" }
+  op_name: TEXTRACT
+  op_args: "dst, src, 0, 0"

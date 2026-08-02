@@ -1,0 +1,36 @@
+{
+  "namespace": "pto",
+  "api": "TMATMUL",
+  "cases": [
+    {
+      "overload_index": 0,
+      "input_values": {
+        "template_parameters": {},
+        "parameters": {
+          "cMatrix": {
+            "dtype": "float",
+            "rows": 128,
+            "cols": 128,
+            "valid_rows": 128,
+            "valid_cols": 128
+          },
+          "aMatrix": {
+            "dtype": "half",
+            "rows": 128,
+            "cols": 256,
+            "valid_rows": 128,
+            "valid_cols": 256
+          },
+          "bMatrix": {
+            "dtype": "half",
+            "rows": 256,
+            "cols": 128,
+            "valid_rows": 256,
+            "valid_cols": 128
+          },
+          "events": []
+        }
+      }
+    }
+  ]
+}

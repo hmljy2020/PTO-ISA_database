@@ -1,0 +1,45 @@
+// {{ test_name }}
+#include <pto/pto-inst.hpp>
+#include <pto/common/constants.hpp>
+#include "acl/acl.h"
+
+using namespace pto;
+
+extern "C" __global__ AICORE void Kernel({% for gt in global_tensors %}__gm__ {{gt.dtype}} *{{gt.name}}, {% endfor %} __gm__ uint8_t *foo) {
+    {# 循环生成多个 GlobalTensor 的声明 #}
+    {% for gt in global_tensors %}
+    using GShape{{ gt.name }} = Shape<{{ gt.shape_args }}>;
+    using GStride{{ gt.name }} = Stride<{{ gt.stride_args }}>;
+    using GTensor{{ gt.name }} = GlobalTensor<{{ gt.dtype }}, GShape{{ gt.name }}, GStride{{ gt.name }}, {{ gt.layout }}>;
+    GTensor{{ gt.name }} Tensor{{ gt.name }}({{ gt.name }});
+    {% endfor %}
+
+    {# 循环生成 Tile 组 #}
+    {% for group in tile_groups %}
+    {% if group.TileType is defined %}
+    using Tile{{ group.group_name }} = Tile{{ group.TileType }}<{{ group.Element }}, {{ group.Rows }}, {{ group.Cols }}{% if group.BFractal is defined %}, {{ group.BFractal }}{% endif %}{% if group.RowValid is defined %}, {{ group.RowValid }}{% endif %}{% if group.ColValid is defined %}, {{ group.ColValid }}{% endif %}{% if group.SFractal is defined %}, {{ group.SFractal }}{% endif %}{% if group.SFractalSize is defined %}, {{ group.SFractalSize }}{% endif %}{% if group.PadVal is defined %}, {{ group.PadVal }}{% endif %}{% if group.Compact is defined %}, {{ group.Compact }}{% endif %}>;
+    {% else %}
+    using Tile{{ group.group_name }} = Tile<{{ group.Loc }}, {{ group.Element }}, {{ group.Rows }}, {{ group.Cols }}{% if group.BFractal is defined %}, {{ group.BFractal }}{% endif %}{% if group.RowValid is defined %}, {{ group.RowValid }}{% endif %}{% if group.ColValid is defined %}, {{ group.ColValid }}{% endif %}{% if group.SFractal is defined %}, {{ group.SFractal }}{% endif %}{% if group.SFractalSize is defined %}, {{ group.SFractalSize }}{% endif %}{% if group.PadVal is defined %}, {{ group.PadVal }}{% endif %}{% if group.Compact is defined %}, {{ group.Compact }}{% endif %}>;
+    {% endif %}
+    Tile{{ group.group_name }} {% for var in group.variables %}{{ var.name }}{% if not loop.last %}, {% endif %}{% endfor %};
+    {% endfor %}
+
+    {# TASSIGN 部分：为每个 Tile 变量赋值地址 #}
+    {% for group in tile_groups %}
+        {% for var in group.variables %}
+            {% if var.address is defined %}
+    TASSIGN({{ var.name }}, {{ var.address }});
+            {% endif %}
+        {% endfor %}
+    {% endfor %}
+
+    {# pto-isa 调用 #}
+    //for (int i=0; i<1000; i++) {
+    {{ op_name }}({{ op_args }});
+    //}
+}
+
+void LaunchKernel({% for gt in global_tensors %}__gm__ {{gt.dtype}} *{{gt.name}}, {% endfor %} __gm__ uint8_t *foo, void *stream)
+{
+    Kernel<<<1, nullptr, stream>>>({% for gt in global_tensors %}{{gt.name}}, {% endfor %} foo);
+}

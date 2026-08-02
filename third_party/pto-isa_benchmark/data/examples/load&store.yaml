@@ -1,0 +1,21 @@
+- case_name: example
+  kernel_arch: 'dav-c220-vec'
+  global_tensors:
+    - name: A  # using GTensorA = GlobalTensor<...>;
+      dtype: float
+      shape_args: "1, 1, 1, 16, 16"  # using GShapeA = Shape<1, 1, 1, 64, 64>;
+      stride_args: "1, 1, 1, 16, 16"  # using GStrideA = Stride<1, 1, 1, 64, 1>;
+      layout: Layout::ND
+      size: 4096
+  tile_groups:
+    - group_name: Y  # using TileY = Tile<...>
+      Loc: TileType::Vec
+      Element: float
+      Rows: 16
+      Cols: 16
+      variables:
+        - { name: dst, address: "0X1000" }
+  op_name: TLOAD
+  op_args: "dst, TensorA"
+  #op_name: TSTORE
+  #op_args: "TensorA, dst"

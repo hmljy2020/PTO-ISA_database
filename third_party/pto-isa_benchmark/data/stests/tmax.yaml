@@ -1,0 +1,167 @@
+- case_name: case_float_64x64_64x64_64x64_PAD_VALUE_NULL
+  kernel_arch: dav-c220-vec
+  tile_groups:
+    - group_name: T
+      Loc: TileType::Vec
+      Element: float
+      Rows: 64
+      Cols: 64
+      BFractal: BLayout::RowMajor
+      RowValid: 64
+      ColValid: 64
+      SFractal: SLayout::NoneBox
+      SFractalSize: 512
+      PadVal: PadValue::Null
+      variables:
+        - { name: dst, address: "0x00000000" }
+        - { name: src0, address: "0x00020000" }
+        - { name: src1, address: "0x00040000" }
+  op_name: TMAX
+  op_args: "dst, src0, src1"
+
+- case_name: case_int32_64x64_64x64_64x64_PAD_VALUE_NULL
+  kernel_arch: dav-c220-vec
+  tile_groups:
+    - group_name: T
+      Loc: TileType::Vec
+      Element: int32_t
+      Rows: 64
+      Cols: 64
+      BFractal: BLayout::RowMajor
+      RowValid: 64
+      ColValid: 64
+      SFractal: SLayout::NoneBox
+      SFractalSize: 512
+      PadVal: PadValue::Null
+      variables:
+        - { name: dst, address: "0x00000000" }
+        - { name: src0, address: "0x00020000" }
+        - { name: src1, address: "0x00040000" }
+  op_name: TMAX
+  op_args: "dst, src0, src1"
+
+- case_name: case_half_64x64_64x64_64x64_PAD_VALUE_NULL
+  kernel_arch: dav-c220-vec
+  tile_groups:
+    - group_name: T
+      Loc: TileType::Vec
+      Element: half
+      Rows: 64
+      Cols: 64
+      BFractal: BLayout::RowMajor
+      RowValid: 64
+      ColValid: 64
+      SFractal: SLayout::NoneBox
+      SFractalSize: 512
+      PadVal: PadValue::Null
+      variables:
+        - { name: dst, address: "0x00000000" }
+        - { name: src0, address: "0x00020000" }
+        - { name: src1, address: "0x00040000" }
+  op_name: TMAX
+  op_args: "dst, src0, src1"
+
+- case_name: case_int16_64x64_64x64_64x64_PAD_VALUE_NULL
+  kernel_arch: dav-c220-vec
+  tile_groups:
+    - group_name: T
+      Loc: TileType::Vec
+      Element: int16_t
+      Rows: 64
+      Cols: 64
+      BFractal: BLayout::RowMajor
+      RowValid: 64
+      ColValid: 64
+      SFractal: SLayout::NoneBox
+      SFractalSize: 512
+      PadVal: PadValue::Null
+      variables:
+        - { name: dst, address: "0x00000000" }
+        - { name: src0, address: "0x00020000" }
+        - { name: src1, address: "0x00040000" }
+  op_name: TMAX
+  op_args: "dst, src0, src1"
+
+- case_name: case_float_60x60_64x64_60x60_PAD_VALUE_MAX
+  kernel_arch: dav-c220-vec
+  tile_groups:
+    - group_name: T
+      Loc: TileType::Vec
+      Element: float
+      Rows: 64
+      Cols: 64
+      BFractal: BLayout::RowMajor
+      RowValid: 60
+      ColValid: 60
+      SFractal: SLayout::NoneBox
+      SFractalSize: 512
+      PadVal: PadValue::Max
+      variables:
+        - { name: dst, address: "0x00000000" }
+        - { name: src0, address: "0x00020000" }
+        - { name: src1, address: "0x00040000" }
+  op_name: TMAX
+  op_args: "dst, src0, src1"
+
+- case_name: case_int32_60x60_64x64_60x60_PAD_VALUE_MAX
+  kernel_arch: dav-c220-vec
+  tile_groups:
+    - group_name: T
+      Loc: TileType::Vec
+      Element: int32_t
+      Rows: 64
+      Cols: 64
+      BFractal: BLayout::RowMajor
+      RowValid: 60
+      ColValid: 60
+      SFractal: SLayout::NoneBox
+      SFractalSize: 512
+      PadVal: PadValue::Max
+      variables:
+        - { name: dst, address: "0x00000000" }
+        - { name: src0, address: "0x00020000" }
+        - { name: src1, address: "0x00040000" }
+  op_name: TMAX
+  op_args: "dst, src0, src1"
+
+- case_name: case_half_1x3600_2x4096_1x3600_PAD_VALUE_MAX
+  kernel_arch: dav-c220-vec
+  tile_groups:
+    - group_name: T
+      Loc: TileType::Vec
+      Element: half
+      Rows: 2
+      Cols: 4096
+      BFractal: BLayout::RowMajor
+      RowValid: 1
+      ColValid: 3600
+      SFractal: SLayout::NoneBox
+      SFractalSize: 512
+      PadVal: PadValue::Max
+      variables:
+        - { name: dst, address: "0x00000000" }
+        - { name: src0, address: "0x00020000" }
+        - { name: src1, address: "0x00040000" }
+  op_name: TMAX
+  op_args: "dst, src0, src1"
+
+- case_name: case_int16_16x200_20x512_16x200_PAD_VALUE_MAX
+  kernel_arch: dav-c220-vec
+  tile_groups:
+    - group_name: T
+      Loc: TileType::Vec
+      Element: int16_t
+      Rows: 20
+      Cols: 512
+      BFractal: BLayout::RowMajor
+      RowValid: 16
+      ColValid: 200
+      SFractal: SLayout::NoneBox
+      SFractalSize: 512
+      PadVal: PadValue::Max
+      variables:
+        - { name: dst, address: "0x00000000" }
+        - { name: src0, address: "0x00020000" }
+        - { name: src1, address: "0x00040000" }
+  op_name: TMAX
+  op_args: "dst, src0, src1"

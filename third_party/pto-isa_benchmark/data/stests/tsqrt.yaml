@@ -1,0 +1,55 @@
+- case_name: float_64x64_inplace
+  kernel_arch: dav-c220-vec
+  tile_groups:
+    - group_name: T
+      Loc: TileType::Vec
+      Element: float
+      Rows: 64
+      Cols: 64
+      variables:
+        - { name: src, address: "0x00000000" }
+        - { name: dst, address: "0x00000000" }
+  op_name: TSQRT
+  op_args: "dst, src"
+
+- case_name: float_64x64
+  kernel_arch: dav-c220-vec
+  tile_groups:
+    - group_name: T
+      Loc: TileType::Vec
+      Element: float
+      Rows: 64
+      Cols: 64
+      variables:
+        - { name: src, address: "0x00000000" }
+        - { name: dst, address: "0x00020000" }
+  op_name: TSQRT
+  op_args: "dst, src"
+
+- case_name: half_64x64_inplace
+  kernel_arch: dav-c220-vec
+  tile_groups:
+    - group_name: T
+      Loc: TileType::Vec
+      Element: half
+      Rows: 64
+      Cols: 64
+      variables:
+        - { name: src, address: "0x00000000" }
+        - { name: dst, address: "0x00000000" }
+  op_name: TSQRT
+  op_args: "dst, src"
+
+- case_name: half_64x64
+  kernel_arch: dav-c220-vec
+  tile_groups:
+    - group_name: T
+      Loc: TileType::Vec
+      Element: half
+      Rows: 64
+      Cols: 64
+      variables:
+        - { name: src, address: "0x00000000" }
+        - { name: dst, address: "0x00020000" }
+  op_name: TSQRT
+  op_args: "dst, src"

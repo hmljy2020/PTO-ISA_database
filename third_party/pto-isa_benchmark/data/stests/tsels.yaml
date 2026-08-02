@@ -1,0 +1,781 @@
+- case_name: case_uint16_uint8_2x16_2x32_2x16_2x16
+  kernel_arch: dav-c220-vec
+  tile_groups:
+    - group_name: D
+      Loc: TileType::Vec
+      Element: uint16_t
+      Rows: 2
+      Cols: 16
+      BFractal: BLayout::RowMajor
+      RowValid: 2
+      ColValid: 16
+      variables:
+        - { name: dst, address: "0x00000000" }
+    - group_name: M
+      Loc: TileType::Vec
+      Element: uint8_t
+      Rows: 2
+      Cols: 32
+      BFractal: BLayout::RowMajor
+      RowValid: 2
+      ColValid: 32
+      variables:
+        - { name: mask, address: "0x00020000" }
+    - group_name: S
+      Loc: TileType::Vec
+      Element: uint16_t
+      Rows: 2
+      Cols: 16
+      BFractal: BLayout::RowMajor
+      RowValid: 2
+      ColValid: 16
+      variables:
+        - { name: src, address: "0x00040000" }
+    - group_name: T
+      Loc: TileType::Vec
+      Element: uint8_t
+      Rows: 1
+      Cols: 32
+      BFractal: BLayout::RowMajor
+      RowValid: 1
+      ColValid: 32
+      variables:
+        - { name: tmp, address: "0x00060000" }
+  op_name: TSELS
+  op_args: "dst, mask, src, tmp, 1"
+
+- case_name: case_uint16_uint16_2x16_2x16_2x16_2x16
+  kernel_arch: dav-c220-vec
+  tile_groups:
+    - group_name: D
+      Loc: TileType::Vec
+      Element: uint16_t
+      Rows: 2
+      Cols: 16
+      BFractal: BLayout::RowMajor
+      RowValid: 2
+      ColValid: 16
+      variables:
+        - { name: dst, address: "0x00000000" }
+    - group_name: M
+      Loc: TileType::Vec
+      Element: uint16_t
+      Rows: 2
+      Cols: 16
+      BFractal: BLayout::RowMajor
+      RowValid: 2
+      ColValid: 16
+      variables:
+        - { name: mask, address: "0x00020000" }
+    - group_name: S
+      Loc: TileType::Vec
+      Element: uint16_t
+      Rows: 2
+      Cols: 16
+      BFractal: BLayout::RowMajor
+      RowValid: 2
+      ColValid: 16
+      variables:
+        - { name: src, address: "0x00040000" }
+    - group_name: T
+      Loc: TileType::Vec
+      Element: uint8_t
+      Rows: 1
+      Cols: 32
+      BFractal: BLayout::RowMajor
+      RowValid: 1
+      ColValid: 32
+      variables:
+        - { name: tmp, address: "0x00060000" }
+  op_name: TSELS
+  op_args: "dst, mask, src, tmp, 1"
+
+- case_name: case_uint16_uint32_2x16_2x8_2x16_2x16
+  kernel_arch: dav-c220-vec
+  tile_groups:
+    - group_name: D
+      Loc: TileType::Vec
+      Element: uint16_t
+      Rows: 2
+      Cols: 16
+      BFractal: BLayout::RowMajor
+      RowValid: 2
+      ColValid: 16
+      variables:
+        - { name: dst, address: "0x00000000" }
+    - group_name: M
+      Loc: TileType::Vec
+      Element: uint32_t
+      Rows: 2
+      Cols: 8
+      BFractal: BLayout::RowMajor
+      RowValid: 2
+      ColValid: 8
+      variables:
+        - { name: mask, address: "0x00020000" }
+    - group_name: S
+      Loc: TileType::Vec
+      Element: uint16_t
+      Rows: 2
+      Cols: 16
+      BFractal: BLayout::RowMajor
+      RowValid: 2
+      ColValid: 16
+      variables:
+        - { name: src, address: "0x00040000" }
+    - group_name: T
+      Loc: TileType::Vec
+      Element: uint8_t
+      Rows: 1
+      Cols: 32
+      BFractal: BLayout::RowMajor
+      RowValid: 1
+      ColValid: 32
+      variables:
+        - { name: tmp, address: "0x00060000" }
+  op_name: TSELS
+  op_args: "dst, mask, src, tmp, 1"
+
+- case_name: case_uint32_uint8_2x8_2x32_2x8_2x8
+  kernel_arch: dav-c220-vec
+  tile_groups:
+    - group_name: D
+      Loc: TileType::Vec
+      Element: uint32_t
+      Rows: 2
+      Cols: 8
+      BFractal: BLayout::RowMajor
+      RowValid: 2
+      ColValid: 8
+      variables:
+        - { name: dst, address: "0x00000000" }
+    - group_name: M
+      Loc: TileType::Vec
+      Element: uint8_t
+      Rows: 2
+      Cols: 32
+      BFractal: BLayout::RowMajor
+      RowValid: 2
+      ColValid: 32
+      variables:
+        - { name: mask, address: "0x00020000" }
+    - group_name: S
+      Loc: TileType::Vec
+      Element: uint32_t
+      Rows: 2
+      Cols: 8
+      BFractal: BLayout::RowMajor
+      RowValid: 2
+      ColValid: 8
+      variables:
+        - { name: src, address: "0x00040000" }
+    - group_name: T
+      Loc: TileType::Vec
+      Element: uint8_t
+      Rows: 1
+      Cols: 32
+      BFractal: BLayout::RowMajor
+      RowValid: 1
+      ColValid: 32
+      variables:
+        - { name: tmp, address: "0x00060000" }
+  op_name: TSELS
+  op_args: "dst, mask, src, tmp, 1"
+
+- case_name: case_uint32_uint16_2x8_2x16_2x8_2x8
+  kernel_arch: dav-c220-vec
+  tile_groups:
+    - group_name: D
+      Loc: TileType::Vec
+      Element: uint32_t
+      Rows: 2
+      Cols: 8
+      BFractal: BLayout::RowMajor
+      RowValid: 2
+      ColValid: 8
+      variables:
+        - { name: dst, address: "0x00000000" }
+    - group_name: M
+      Loc: TileType::Vec
+      Element: uint16_t
+      Rows: 2
+      Cols: 16
+      BFractal: BLayout::RowMajor
+      RowValid: 2
+      ColValid: 16
+      variables:
+        - { name: mask, address: "0x00020000" }
+    - group_name: S
+      Loc: TileType::Vec
+      Element: uint32_t
+      Rows: 2
+      Cols: 8
+      BFractal: BLayout::RowMajor
+      RowValid: 2
+      ColValid: 8
+      variables:
+        - { name: src, address: "0x00040000" }
+    - group_name: T
+      Loc: TileType::Vec
+      Element: uint8_t
+      Rows: 1
+      Cols: 32
+      BFractal: BLayout::RowMajor
+      RowValid: 1
+      ColValid: 32
+      variables:
+        - { name: tmp, address: "0x00060000" }
+  op_name: TSELS
+  op_args: "dst, mask, src, tmp, 1"
+
+- case_name: case_uint32_uint32_2x8_2x8_2x8_2x8
+  kernel_arch: dav-c220-vec
+  tile_groups:
+    - group_name: D
+      Loc: TileType::Vec
+      Element: uint32_t
+      Rows: 2
+      Cols: 8
+      BFractal: BLayout::RowMajor
+      RowValid: 2
+      ColValid: 8
+      variables:
+        - { name: dst, address: "0x00000000" }
+    - group_name: M
+      Loc: TileType::Vec
+      Element: uint32_t
+      Rows: 2
+      Cols: 8
+      BFractal: BLayout::RowMajor
+      RowValid: 2
+      ColValid: 8
+      variables:
+        - { name: mask, address: "0x00020000" }
+    - group_name: S
+      Loc: TileType::Vec
+      Element: uint32_t
+      Rows: 2
+      Cols: 8
+      BFractal: BLayout::RowMajor
+      RowValid: 2
+      ColValid: 8
+      variables:
+        - { name: src, address: "0x00040000" }
+    - group_name: T
+      Loc: TileType::Vec
+      Element: uint8_t
+      Rows: 1
+      Cols: 32
+      BFractal: BLayout::RowMajor
+      RowValid: 1
+      ColValid: 32
+      variables:
+        - { name: tmp, address: "0x00060000" }
+  op_name: TSELS
+  op_args: "dst, mask, src, tmp, 1"
+
+- case_name: case_half_uint8_2x16_2x32_2x16_2x16
+  kernel_arch: dav-c220-vec
+  tile_groups:
+    - group_name: D
+      Loc: TileType::Vec
+      Element: half
+      Rows: 2
+      Cols: 16
+      BFractal: BLayout::RowMajor
+      RowValid: 2
+      ColValid: 16
+      variables:
+        - { name: dst, address: "0x00000000" }
+    - group_name: M
+      Loc: TileType::Vec
+      Element: uint8_t
+      Rows: 2
+      Cols: 32
+      BFractal: BLayout::RowMajor
+      RowValid: 2
+      ColValid: 32
+      variables:
+        - { name: mask, address: "0x00020000" }
+    - group_name: S
+      Loc: TileType::Vec
+      Element: half
+      Rows: 2
+      Cols: 16
+      BFractal: BLayout::RowMajor
+      RowValid: 2
+      ColValid: 16
+      variables:
+        - { name: src, address: "0x00040000" }
+    - group_name: T
+      Loc: TileType::Vec
+      Element: uint8_t
+      Rows: 1
+      Cols: 32
+      BFractal: BLayout::RowMajor
+      RowValid: 1
+      ColValid: 32
+      variables:
+        - { name: tmp, address: "0x00060000" }
+  op_name: TSELS
+  op_args: "dst, mask, src, tmp, (half)1.0f"
+
+- case_name: case_half_uint16_2x16_2x16_2x16_2x16
+  kernel_arch: dav-c220-vec
+  tile_groups:
+    - group_name: D
+      Loc: TileType::Vec
+      Element: half
+      Rows: 2
+      Cols: 16
+      BFractal: BLayout::RowMajor
+      RowValid: 2
+      ColValid: 16
+      variables:
+        - { name: dst, address: "0x00000000" }
+    - group_name: M
+      Loc: TileType::Vec
+      Element: uint16_t
+      Rows: 2
+      Cols: 16
+      BFractal: BLayout::RowMajor
+      RowValid: 2
+      ColValid: 16
+      variables:
+        - { name: mask, address: "0x00020000" }
+    - group_name: S
+      Loc: TileType::Vec
+      Element: half
+      Rows: 2
+      Cols: 16
+      BFractal: BLayout::RowMajor
+      RowValid: 2
+      ColValid: 16
+      variables:
+        - { name: src, address: "0x00040000" }
+    - group_name: T
+      Loc: TileType::Vec
+      Element: uint8_t
+      Rows: 1
+      Cols: 32
+      BFractal: BLayout::RowMajor
+      RowValid: 1
+      ColValid: 32
+      variables:
+        - { name: tmp, address: "0x00060000" }
+  op_name: TSELS
+  op_args: "dst, mask, src, tmp, (half)1.0f"
+
+- case_name: case_half_uint32_2x16_2x8_2x16_2x16
+  kernel_arch: dav-c220-vec
+  tile_groups:
+    - group_name: D
+      Loc: TileType::Vec
+      Element: half
+      Rows: 2
+      Cols: 16
+      BFractal: BLayout::RowMajor
+      RowValid: 2
+      ColValid: 16
+      variables:
+        - { name: dst, address: "0x00000000" }
+    - group_name: M
+      Loc: TileType::Vec
+      Element: uint32_t
+      Rows: 2
+      Cols: 8
+      BFractal: BLayout::RowMajor
+      RowValid: 2
+      ColValid: 8
+      variables:
+        - { name: mask, address: "0x00020000" }
+    - group_name: S
+      Loc: TileType::Vec
+      Element: half
+      Rows: 2
+      Cols: 16
+      BFractal: BLayout::RowMajor
+      RowValid: 2
+      ColValid: 16
+      variables:
+        - { name: src, address: "0x00040000" }
+    - group_name: T
+      Loc: TileType::Vec
+      Element: uint8_t
+      Rows: 1
+      Cols: 32
+      BFractal: BLayout::RowMajor
+      RowValid: 1
+      ColValid: 32
+      variables:
+        - { name: tmp, address: "0x00060000" }
+  op_name: TSELS
+  op_args: "dst, mask, src, tmp, (half)1.0f"
+
+- case_name: case_float_uint8_2x8_2x32_2x8_2x8
+  kernel_arch: dav-c220-vec
+  tile_groups:
+    - group_name: D
+      Loc: TileType::Vec
+      Element: float
+      Rows: 2
+      Cols: 8
+      BFractal: BLayout::RowMajor
+      RowValid: 2
+      ColValid: 8
+      variables:
+        - { name: dst, address: "0x00000000" }
+    - group_name: M
+      Loc: TileType::Vec
+      Element: uint8_t
+      Rows: 2
+      Cols: 32
+      BFractal: BLayout::RowMajor
+      RowValid: 2
+      ColValid: 32
+      variables:
+        - { name: mask, address: "0x00020000" }
+    - group_name: S
+      Loc: TileType::Vec
+      Element: float
+      Rows: 2
+      Cols: 8
+      BFractal: BLayout::RowMajor
+      RowValid: 2
+      ColValid: 8
+      variables:
+        - { name: src, address: "0x00040000" }
+    - group_name: T
+      Loc: TileType::Vec
+      Element: uint8_t
+      Rows: 1
+      Cols: 32
+      BFractal: BLayout::RowMajor
+      RowValid: 1
+      ColValid: 32
+      variables:
+        - { name: tmp, address: "0x00060000" }
+  op_name: TSELS
+  op_args: "dst, mask, src, tmp, 1.0f"
+
+- case_name: case_float_uint16_2x8_2x16_2x8_2x8
+  kernel_arch: dav-c220-vec
+  tile_groups:
+    - group_name: D
+      Loc: TileType::Vec
+      Element: float
+      Rows: 2
+      Cols: 8
+      BFractal: BLayout::RowMajor
+      RowValid: 2
+      ColValid: 8
+      variables:
+        - { name: dst, address: "0x00000000" }
+    - group_name: M
+      Loc: TileType::Vec
+      Element: uint16_t
+      Rows: 2
+      Cols: 16
+      BFractal: BLayout::RowMajor
+      RowValid: 2
+      ColValid: 16
+      variables:
+        - { name: mask, address: "0x00020000" }
+    - group_name: S
+      Loc: TileType::Vec
+      Element: float
+      Rows: 2
+      Cols: 8
+      BFractal: BLayout::RowMajor
+      RowValid: 2
+      ColValid: 8
+      variables:
+        - { name: src, address: "0x00040000" }
+    - group_name: T
+      Loc: TileType::Vec
+      Element: uint8_t
+      Rows: 1
+      Cols: 32
+      BFractal: BLayout::RowMajor
+      RowValid: 1
+      ColValid: 32
+      variables:
+        - { name: tmp, address: "0x00060000" }
+  op_name: TSELS
+  op_args: "dst, mask, src, tmp, 1.0f"
+
+- case_name: case_float_uint32_2x8_2x8_2x8_2x8
+  kernel_arch: dav-c220-vec
+  tile_groups:
+    - group_name: D
+      Loc: TileType::Vec
+      Element: float
+      Rows: 2
+      Cols: 8
+      BFractal: BLayout::RowMajor
+      RowValid: 2
+      ColValid: 8
+      variables:
+        - { name: dst, address: "0x00000000" }
+    - group_name: M
+      Loc: TileType::Vec
+      Element: uint32_t
+      Rows: 2
+      Cols: 8
+      BFractal: BLayout::RowMajor
+      RowValid: 2
+      ColValid: 8
+      variables:
+        - { name: mask, address: "0x00020000" }
+    - group_name: S
+      Loc: TileType::Vec
+      Element: float
+      Rows: 2
+      Cols: 8
+      BFractal: BLayout::RowMajor
+      RowValid: 2
+      ColValid: 8
+      variables:
+        - { name: src, address: "0x00040000" }
+    - group_name: T
+      Loc: TileType::Vec
+      Element: uint8_t
+      Rows: 1
+      Cols: 32
+      BFractal: BLayout::RowMajor
+      RowValid: 1
+      ColValid: 32
+      variables:
+        - { name: tmp, address: "0x00060000" }
+  op_name: TSELS
+  op_args: "dst, mask, src, tmp, 1.0f"
+
+- case_name: case_uint16_uint8_2x32_2x64_2x128_2x31
+  kernel_arch: dav-c220-vec
+  tile_groups:
+    - group_name: D
+      Loc: TileType::Vec
+      Element: uint16_t
+      Rows: 2
+      Cols: 32
+      BFractal: BLayout::RowMajor
+      RowValid: 2
+      ColValid: 31
+      variables:
+        - { name: dst, address: "0x00000000" }
+    - group_name: M
+      Loc: TileType::Vec
+      Element: uint8_t
+      Rows: 2
+      Cols: 64
+      BFractal: BLayout::RowMajor
+      RowValid: 2
+      ColValid: 64
+      variables:
+        - { name: mask, address: "0x00020000" }
+    - group_name: S
+      Loc: TileType::Vec
+      Element: uint16_t
+      Rows: 2
+      Cols: 128
+      BFractal: BLayout::RowMajor
+      RowValid: 2
+      ColValid: 31
+      variables:
+        - { name: src, address: "0x00040000" }
+    - group_name: T
+      Loc: TileType::Vec
+      Element: uint8_t
+      Rows: 1
+      Cols: 32
+      BFractal: BLayout::RowMajor
+      RowValid: 1
+      ColValid: 32
+      variables:
+        - { name: tmp, address: "0x00060000" }
+  op_name: TSELS
+  op_args: "dst, mask, src, tmp, 1"
+
+- case_name: case_float_uint8_2x32_2x64_2x128_2x31
+  kernel_arch: dav-c220-vec
+  tile_groups:
+    - group_name: D
+      Loc: TileType::Vec
+      Element: float
+      Rows: 2
+      Cols: 32
+      BFractal: BLayout::RowMajor
+      RowValid: 2
+      ColValid: 31
+      variables:
+        - { name: dst, address: "0x00000000" }
+    - group_name: M
+      Loc: TileType::Vec
+      Element: uint8_t
+      Rows: 2
+      Cols: 64
+      BFractal: BLayout::RowMajor
+      RowValid: 2
+      ColValid: 64
+      variables:
+        - { name: mask, address: "0x00020000" }
+    - group_name: S
+      Loc: TileType::Vec
+      Element: float
+      Rows: 2
+      Cols: 128
+      BFractal: BLayout::RowMajor
+      RowValid: 2
+      ColValid: 31
+      variables:
+        - { name: src, address: "0x00040000" }
+    - group_name: T
+      Loc: TileType::Vec
+      Element: uint8_t
+      Rows: 1
+      Cols: 32
+      BFractal: BLayout::RowMajor
+      RowValid: 1
+      ColValid: 32
+      variables:
+        - { name: tmp, address: "0x00060000" }
+  op_name: TSELS
+  op_args: "dst, mask, src, tmp, 1.0f"
+
+- case_name: case_half_uint8_32x672_32x96_32x672_32x666
+  kernel_arch: dav-c220-vec
+  tile_groups:
+    - group_name: D
+      Loc: TileType::Vec
+      Element: half
+      Rows: 32
+      Cols: 672
+      BFractal: BLayout::RowMajor
+      RowValid: 32
+      ColValid: 666
+      variables:
+        - { name: dst, address: "0x00000000" }
+    - group_name: M
+      Loc: TileType::Vec
+      Element: uint8_t
+      Rows: 32
+      Cols: 96
+      BFractal: BLayout::RowMajor
+      RowValid: 32
+      ColValid: 96
+      variables:
+        - { name: mask, address: "0x00020000" }
+    - group_name: S
+      Loc: TileType::Vec
+      Element: half
+      Rows: 32
+      Cols: 672
+      BFractal: BLayout::RowMajor
+      RowValid: 32
+      ColValid: 666
+      variables:
+        - { name: src, address: "0x00040000" }
+    - group_name: T
+      Loc: TileType::Vec
+      Element: uint8_t
+      Rows: 1
+      Cols: 32
+      BFractal: BLayout::RowMajor
+      RowValid: 1
+      ColValid: 32
+      variables:
+        - { name: tmp, address: "0x00060000" }
+  op_name: TSELS
+  op_args: "dst, mask, src, tmp, (half)1.0f"
+
+- case_name: case_float_uint8_32x672_32x96_32x672_32x666
+  kernel_arch: dav-c220-vec
+  tile_groups:
+    - group_name: D
+      Loc: TileType::Vec
+      Element: float
+      Rows: 32
+      Cols: 672
+      BFractal: BLayout::RowMajor
+      RowValid: 32
+      ColValid: 666
+      variables:
+        - { name: dst, address: "0x00000000" }
+    - group_name: M
+      Loc: TileType::Vec
+      Element: uint8_t
+      Rows: 32
+      Cols: 96
+      BFractal: BLayout::RowMajor
+      RowValid: 32
+      ColValid: 96
+      variables:
+        - { name: mask, address: "0x00020000" }
+    - group_name: S
+      Loc: TileType::Vec
+      Element: float
+      Rows: 32
+      Cols: 672
+      BFractal: BLayout::RowMajor
+      RowValid: 32
+      ColValid: 666
+      variables:
+        - { name: src, address: "0x00040000" }
+    - group_name: T
+      Loc: TileType::Vec
+      Element: uint8_t
+      Rows: 1
+      Cols: 32
+      BFractal: BLayout::RowMajor
+      RowValid: 1
+      ColValid: 32
+      variables:
+        - { name: tmp, address: "0x00060000" }
+  op_name: TSELS
+  op_args: "dst, mask, src, tmp, 1.0f"
+
+- case_name: case_float_uint8_1x8192_1x4096_1x8192_1x8192
+  kernel_arch: dav-c220-vec
+  tile_groups:
+    - group_name: D
+      Loc: TileType::Vec
+      Element: float
+      Rows: 1
+      Cols: 8192
+      BFractal: BLayout::RowMajor
+      RowValid: 1
+      ColValid: 8192
+      variables:
+        - { name: dst, address: "0x00000000" }
+    - group_name: M
+      Loc: TileType::Vec
+      Element: uint8_t
+      Rows: 1
+      Cols: 4096
+      BFractal: BLayout::RowMajor
+      RowValid: 1
+      ColValid: 4096
+      variables:
+        - { name: mask, address: "0x00020000" }
+    - group_name: S
+      Loc: TileType::Vec
+      Element: float
+      Rows: 1
+      Cols: 8192
+      BFractal: BLayout::RowMajor
+      RowValid: 1
+      ColValid: 8192
+      variables:
+        - { name: src, address: "0x00040000" }
+    - group_name: T
+      Loc: TileType::Vec
+      Element: uint8_t
+      Rows: 1
+      Cols: 32
+      BFractal: BLayout::RowMajor
+      RowValid: 1
+      ColValid: 32
+      variables:
+        - { name: tmp, address: "0x00060000" }
+  op_name: TSELS
+  op_args: "dst, mask, src, tmp, 1.0f"

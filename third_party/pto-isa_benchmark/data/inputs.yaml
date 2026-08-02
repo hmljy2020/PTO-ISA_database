@@ -1,0 +1,19 @@
+- case_name: example
+  kernel_arch: 'dav-c220'
+  global_tensors:
+    - name: A  # using GTensorA = GlobalTensor<...>;
+      dtype: float
+      shape_args: "1, 1, 1, 128, 128"  # using GShapeA = Shape<1, 1, 1, 64, 64>;
+      stride_args: "1, 1, 1, 128, 1"  # using GStrideA = Stride<1, 1, 1, 64, 1>;
+      layout: Layout::ND
+      size: 199608
+  tile_groups:
+    - group_name: Y  # using TileY = Tile<...>
+      TileClass: ConvTile
+      Element: float
+      Rows: 128
+      Cols: 128
+      variables:
+        - { name: dst, address: "0X0" }
+  op_name: TLOAD
+  op_args: "dst, TensorA"

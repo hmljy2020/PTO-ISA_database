@@ -1,0 +1,187 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gitee.com/ascend/pto-isa/benchmark_case.schema.json",
+  "title": "PTO-ISA benchmark Case v2",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["format_version", "api", "cases"],
+  "properties": {
+    "format_version": {"const": 2},
+    "namespace": {"type": "string", "default": "pto"},
+    "api": {"type": "string", "minLength": 1},
+    "cases": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"$ref": "#/$defs/case"}
+    }
+  },
+  "$defs": {
+    "case": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "args"],
+      "properties": {
+        "name": {"type": "string", "minLength": 1},
+        "signature_id": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
+        "overload_index": {"type": "integer", "minimum": 0},
+        "template_arguments": {"type": "object"},
+        "args": {
+          "type": "object",
+          "additionalProperties": {
+            "oneOf": [
+              {"$ref": "#/$defs/resource"},
+              {"$ref": "#/$defs/alias"},
+              {"$ref": "#/$defs/like"},
+              {"type": ["boolean", "integer", "number", "string"]}
+            ]
+          }
+        },
+        "measurement": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {"reset_before_each": {"type": "boolean", "default": true}}
+        }
+      },
+      "not": {"required": ["signature_id", "overload_index"]}
+    },
+    "resource": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "tile": {"$ref": "#/$defs/tile"},
+        "global": {"$ref": "#/$defs/global"},
+        "address": {
+          "oneOf": [
+            {"type": "integer", "minimum": 0, "multipleOf": 32},
+            {"type": "string", "pattern": "^0[xX][0-9a-fA-F]+$"}
+          ]
+        },
+        "allow_overlap": {"type": "boolean", "default": false},
+        "init": {"$ref": "#/$defs/init"}
+      },
+      "oneOf": [{"required": ["tile"]}, {"required": ["global"]}]
+    },
+    "alias": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["alias"],
+      "properties": {"alias": {"type": "string", "minLength": 1}}
+    },
+    "like": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["like"],
+      "properties": {
+        "like": {"type": "string", "minLength": 1},
+        "address": {
+          "oneOf": [
+            {"type": "integer", "minimum": 0, "multipleOf": 32},
+            {"type": "string", "pattern": "^0[xX][0-9a-fA-F]+$"}
+          ]
+        },
+        "allow_overlap": {"type": "boolean", "default": false},
+        "init": {"$ref": "#/$defs/init"}
+      }
+    },
+    "tile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["dtype", "shape"],
+      "properties": {
+        "memory": {"enum": ["vec", "mat", "left", "right", "acc"]},
+        "dtype": {"type": "string"},
+        "shape": {"$ref": "#/$defs/shape2d"},
+        "valid_shape": {"$ref": "#/$defs/shape2d"},
+        "base_layout": {"type": "string"},
+        "secondary_layout": {"type": "string"},
+        "secondary_layout_size": {"type": ["integer", "string"]},
+        "pad_value": {"type": "string"},
+        "compact": {"type": "string"}
+      }
+    },
+    "global": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["dtype", "shape"],
+      "properties": {
+        "dtype": {"type": "string"},
+        "shape": {"$ref": "#/$defs/shape"},
+        "stride": {"$ref": "#/$defs/shape"},
+        "layout": {"type": "string"}
+      }
+    },
+    "shape2d": {
+      "type": "array",
+      "prefixItems": [
+        {"type": "integer", "minimum": 1},
+        {"type": "integer", "minimum": 1}
+      ],
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "shape": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 5,
+      "items": {"type": "integer", "minimum": 1}
+    },
+    "init": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "value"],
+          "properties": {
+            "kind": {"const": "constant"},
+            "value": {"type": ["boolean", "integer", "number"]}
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "range"],
+          "properties": {
+            "kind": {"const": "random"},
+            "range": {
+              "type": "array",
+              "prefixItems": [{"type": "number"}, {"type": "number"}],
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "seed": {"type": "integer", "minimum": 0}
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind"],
+          "properties": {
+            "kind": {"const": "sequence"},
+            "start": {"type": "number", "default": 0},
+            "step": {"type": "number", "default": 1}
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "upper_bound"],
+          "properties": {
+            "kind": {"const": "indices"},
+            "upper_bound": {"type": "integer", "minimum": 1},
+            "seed": {"type": "integer", "minimum": 0}
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind"],
+          "properties": {
+            "kind": {"const": "mask"},
+            "probability": {"type": "number", "minimum": 0, "maximum": 1, "default": 0.5},
+            "seed": {"type": "integer", "minimum": 0}
+          }
+        }
+      ]
+    }
+  }
+}

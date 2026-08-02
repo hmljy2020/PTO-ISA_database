@@ -1,0 +1,135 @@
+- case_name: case1_tile_scalar_float_32x64
+  kernel_arch: dav-c220-vec
+  tile_groups:
+    - group_name: T
+      Loc: TileType::Vec
+      Element: float
+      Rows: 32
+      Cols: 64
+      BFractal: BLayout::RowMajor
+      RowValid: 32
+      ColValid: 64
+      variables:
+        - { name: src, address: "0x00000000" }
+        - { name: dst, address: "0x00020000" }
+  op_name: TDIVS
+  op_args: "dst, src, 0.0f"
+
+- case_name: case2_tile_scalar_half_63x64
+  kernel_arch: dav-c220-vec
+  tile_groups:
+    - group_name: T
+      Loc: TileType::Vec
+      Element: half
+      Rows: 63
+      Cols: 64
+      BFractal: BLayout::RowMajor
+      RowValid: 63
+      ColValid: 64
+      variables:
+        - { name: src, address: "0x00000000" }
+        - { name: dst, address: "0x00020000" }
+  op_name: TDIVS
+  op_args: "dst, src, (half)1.0f"
+
+- case_name: case3_tile_scalar_int32_31x128
+  kernel_arch: dav-c220-vec
+  tile_groups:
+    - group_name: T
+      Loc: TileType::Vec
+      Element: int32_t
+      Rows: 31
+      Cols: 128
+      BFractal: BLayout::RowMajor
+      RowValid: 31
+      ColValid: 128
+      variables:
+        - { name: src, address: "0x00000000" }
+        - { name: dst, address: "0x00020000" }
+  op_name: TDIVS
+  op_args: "dst, src, 1"
+
+- case_name: case4_tile_scalar_int16_15x192
+  kernel_arch: dav-c220-vec
+  tile_groups:
+    - group_name: T
+      Loc: TileType::Vec
+      Element: int16_t
+      Rows: 15
+      Cols: 192
+      BFractal: BLayout::RowMajor
+      RowValid: 15
+      ColValid: 192
+      variables:
+        - { name: src, address: "0x00000000" }
+        - { name: dst, address: "0x00020000" }
+  op_name: TDIVS
+  op_args: "dst, src, 1"
+
+- case_name: case5_scalar_tile_float_32x64
+  kernel_arch: dav-c220-vec
+  tile_groups:
+    - group_name: T
+      Loc: TileType::Vec
+      Element: float
+      Rows: 32
+      Cols: 64
+      BFractal: BLayout::RowMajor
+      RowValid: 32
+      ColValid: 64
+      variables:
+        - { name: src, address: "0x00000000" }
+        - { name: dst, address: "0x00020000" }
+  op_name: TDIVS
+  op_args: "dst, 0.0f, src"
+
+- case_name: case6_scalar_tile_half_63x64
+  kernel_arch: dav-c220-vec
+  tile_groups:
+    - group_name: T
+      Loc: TileType::Vec
+      Element: half
+      Rows: 63
+      Cols: 64
+      BFractal: BLayout::RowMajor
+      RowValid: 63
+      ColValid: 64
+      variables:
+        - { name: src, address: "0x00000000" }
+        - { name: dst, address: "0x00020000" }
+  op_name: TDIVS
+  op_args: "dst, (half)1.0f, src"
+
+- case_name: case7_scalar_tile_int32_31x128
+  kernel_arch: dav-c220-vec
+  tile_groups:
+    - group_name: T
+      Loc: TileType::Vec
+      Element: int32_t
+      Rows: 31
+      Cols: 128
+      BFractal: BLayout::RowMajor
+      RowValid: 31
+      ColValid: 128
+      variables:
+        - { name: src, address: "0x00000000" }
+        - { name: dst, address: "0x00020000" }
+  op_name: TDIVS
+  op_args: "dst, 1, src"
+
+- case_name: case8_scalar_tile_int16_15x192
+  kernel_arch: dav-c220-vec
+  tile_groups:
+    - group_name: T
+      Loc: TileType::Vec
+      Element: int16_t
+      Rows: 15
+      Cols: 192
+      BFractal: BLayout::RowMajor
+      RowValid: 15
+      ColValid: 192
+      variables:
+        - { name: src, address: "0x00000000" }
+        - { name: dst, address: "0x00020000" }
+  op_name: TDIVS
+  op_args: "dst, 1, src"
